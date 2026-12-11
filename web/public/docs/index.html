@@ -572,7 +572,7 @@
             <li>Wallet sign-in verifies an EIP-191 signature server-side; no browser-controlled identity headers.</li>
             <li>One-time sign-in nonces are stored in <code>auth_nonces</code> and rejected on replay.</li>
             <li>Supabase Row Level Security uses the server-signed JWT wallet claim.</li>
-            <li>Only <code>VITE_*</code> values are bundled; the Supabase secret key stays server-side.</li>
+            <li>Only public client keys are bundled; all server-side credentials stay server-side.</li>
             <li>The auth endpoint uses an <code>APP_ORIGIN</code> allowlist for CORS.</li>
             <li>Every value-moving action requires a real QDay Aevum transaction before the index row is written.</li>
           </ul>
@@ -649,20 +649,12 @@ forge test
 cd ../web
 npm install
 npm run dev</code></pre>
-          <h3>Environment</h3>
-          <table>
-            <thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
-            <tbody>
-              <tr><td><code>VITE_SUPABASE_URL</code></td><td>Supabase project URL</td></tr>
-              <tr><td><code>VITE_SUPABASE_ANON_KEY</code></td><td>Supabase publishable key (browser)</td></tr>
-              <tr><td><code>SUPABASE_URL</code></td><td>Server-side Supabase URL</td></tr>
-              <tr><td><code>SUPABASE_SECRET_KEY</code></td><td>Server-only secret key; never expose in the browser</td></tr>
-              <tr><td><code>APP_ORIGIN</code></td><td>Comma-separated auth origin allowlist</td></tr>
-              <tr><td><code>VITE_SILENT_TENDER_ADDRESS</code></td><td>SilentTender contract address</td></tr>
-              <tr><td><code>VITE_VENDOR_REGISTRY_ADDRESS</code></td><td>VendorRegistry contract address</td></tr>
-              <tr><td><code>VITE_TUSD8_ADDRESS</code></td><td>tUSD8 token address</td></tr>
-            </tbody>
-          </table>
+          <h3>Configuration</h3>
+          <p>
+            Copy the provided <code>.env.example</code> in <code>web/</code>, point it at your own
+            Supabase project and local RPC, and keep all real credentials out of the repository.
+            Never commit or publish server keys, database URLs or private keys.
+          </p>
           <p>Deployment guide: <code>docs/DEPLOY.md</code>. Submission kit: <code>docs/SUBMISSION.md</code>.</p>
         </section>
 

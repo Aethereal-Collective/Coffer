@@ -5,7 +5,7 @@ Deploy with **Root Directory = `web`**.
 
 ## Prerequisites
 
-1. A **valid** Supabase secret key. The current `web/.env` key returns `401`; get a fresh one from:
+1. A **valid** Supabase secret key from:
    Supabase Dashboard → Project Settings → API Keys → **Secret key** (or legacy `service_role` JWT).
 2. The Supabase migrations applied (already done): `schema.sql`, `20261210_jwt_wallet_rls.sql`, `20261212_auth_nonces.sql`.
 
@@ -18,10 +18,10 @@ Deploy with **Root Directory = `web`**.
 
 | Name | Value |
 | --- | --- |
-| `VITE_SUPABASE_URL` | `https://jnpohrhtivphizlomees.supabase.co` |
-| `VITE_SUPABASE_ANON_KEY` | `sb_publishable_ABmzHmrMr0GjWe-_9587AA_vHOK2LON` |
-| `SUPABASE_URL` | `https://jnpohrhtivphizlomees.supabase.co` |
-| `SUPABASE_SECRET_KEY` | **paste the new, valid secret key** |
+| `VITE_SUPABASE_URL` | `https://<your-project-ref>.supabase.co` |
+| `VITE_SUPABASE_ANON_KEY` | `<your-publishable-key>` |
+| `SUPABASE_URL` | `https://<your-project-ref>.supabase.co` |
+| `SUPABASE_SECRET_KEY` | **paste your server-only secret key** |
 | `APP_ORIGIN` | `https://<your-project>.vercel.app` |
 
 Do **not** add `SUPABASE_DB_PASSWORD` or `SUPABASE_DB_URL` to Vercel.
@@ -33,23 +33,19 @@ Do **not** add `SUPABASE_DB_PASSWORD` or `SUPABASE_DB_URL` to Vercel.
 Requires a Vercel token from https://vercel.com/account/tokens.
 
 ```powershell
-cd D:\Project\silenttender\web
+cd web
 $env:VERCEL_TOKEN="<token>"
 npx --yes vercel@latest link --yes
 # add env values (run each once, choose Production + Preview)
-"https://jnpohrhtivphizlomees.supabase.co" | npx --yes vercel@latest env add VITE_SUPABASE_URL production
-"sb_publishable_ABmzHmrMr0GjWe-_9587AA_vHOK2LON" | npx --yes vercel@latest env add VITE_SUPABASE_ANON_KEY production
-"https://jnpohrhtivphizlomees.supabase.co" | npx --yes vercel@latest env add SUPABASE_URL production
+"https://<your-project-ref>.supabase.co" | npx --yes vercel@latest env add VITE_SUPABASE_URL production
+"<your-publishable-key>" | npx --yes vercel@latest env add VITE_SUPABASE_ANON_KEY production
+"https://<your-project-ref>.supabase.co" | npx --yes vercel@latest env add SUPABASE_URL production
 "<valid-secret-key>" | npx --yes vercel@latest env add SUPABASE_SECRET_KEY production
 # deploy
 npx --yes vercel@latest --prod --yes
 ```
 
-If `npx` fails with `ECOMPROMISED Lock compromised`, use a separate cache:
-
-```powershell
-$env:npm_config_cache="C:\Users\rezar\AppData\Local\Temp\opencode\npm-cache-vercel"
-```
+If `npx` fails with `ECOMPROMISED Lock compromised`, point `npm_config_cache` to a writable temp directory and retry.
 
 ## Post-deploy verification
 

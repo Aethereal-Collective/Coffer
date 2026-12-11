@@ -69,6 +69,11 @@ YOUR_VIDEO_URL
 YOUR_LIVE_URL
 ```
 
+**Public documentation**
+```
+https://coffer.aethereal.top/docs/
+```
+
 If you have no live URL yet, use the on-chain deployment as the verifiable demo:
 ```
 https://explorer-test.qday.info/address/0xD91406FC2B55259DaAB44763ce51b38E3783dD7B

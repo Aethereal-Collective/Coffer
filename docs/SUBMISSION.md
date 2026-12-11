@@ -7,7 +7,8 @@ Fill the three placeholders below before submitting:
 
 - `YOUR_GITHUB_URL` — `https://github.com/Aethereal-Collective/Coffer`
 - `YOUR_VIDEO_URL` — YouTube (unlisted) / Loom / DoraHacks upload
-- `YOUR_LIVE_URL` — Vercel deployment (or paste the recorded demo if a live URL is not ready)
+- `YOUR_LIVE_URL` — `https://coffer.aethereal.top/`
+- Public docs — `https://coffer.aethereal.top/docs/`
 
 ---
 

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Concept F — Diamond Veil</title>
+  <!-- Precision 45-degree diamond split into upper sealed arch, inner core, and lower reveal cradle -->
+  <path fill="#000000" d="
+    M 128 24
+    L 220 116
+    L 196 140
+    L 128 72
+    L 60 140
+    L 36 116
+    Z
+  "/>
+  <path fill="#000000" d="
+    M 128 100
+    L 156 128
+    L 128 156
+    L 100 128
+    Z
+  "/>
+  <path fill="#000000" d="
+    M 60 148
+    L 128 216
+    L 196 148
+    L 212 164
+    L 128 240
+    L 44 164
+    Z
+  "/>
+</svg>

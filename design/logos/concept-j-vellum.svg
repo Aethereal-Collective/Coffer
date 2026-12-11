@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Logo J — Vellum Mark</title>
+  <!-- Editorial architectural V with a bold left stroke and a crisp tapered right wing separated by a clean diagonal slit -->
+  <path fill="#000000" d="
+    M 36 44
+    H 96
+    L 136 164
+    L 106 212
+    L 36 44
+    Z
+  "/>
+  <path fill="#000000" d="
+    M 176 44
+    H 220
+    L 148 212
+    H 122
+    L 176 44
+    Z
+  "/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Concept E — Interlocking Seal</title>
+  <!-- Two fluid, symmetrical 180-degree semicircular ribbons interlocking diagonally around a sealed negative-space channel -->
+  <path fill="#000000" d="
+    M 128 32
+    A 64 64 0 0 0 64 96
+    A 64 64 0 0 0 128 160
+    H 160
+    L 132 132
+    H 128
+    A 36 36 0 0 1 92 96
+    A 36 36 0 0 1 128 60
+    H 192
+    V 32
+    Z
+  "/>
+  <path fill="#000000" d="
+    M 128 224
+    A 64 64 0 0 0 192 160
+    A 64 64 0 0 0 128 96
+    H 96
+    L 124 124
+    H 128
+    A 36 36 0 0 1 164 160
+    A 36 36 0 0 1 128 196
+    H 64
+    V 224
+    Z
+  "/>
+</svg>

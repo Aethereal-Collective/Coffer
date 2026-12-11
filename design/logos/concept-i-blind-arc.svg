@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Concept I — Blind Arc</title>
+  <!-- Radical reduction: solid veiled left hemisphere + single revealed orb on the right -->
+  <path fill="#000000" d="
+    M 124 36
+    A 92 92 0 0 0 124 220
+    Z
+  "/>
+  <circle cx="178" cy="128" r="36" fill="#000000"/>
+</svg>

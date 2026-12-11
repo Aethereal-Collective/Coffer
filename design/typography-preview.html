@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Coffer Typography Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600&family=Onest:wght@400;500;600&family=Public+Sans:wght@400;500;600&family=Syne:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #F7F5F0;
+      color: #151513;
+      padding: 40px;
+      font-family: "Onest", sans-serif;
+    }
+    .header {
+      margin-bottom: 28px;
+      border-bottom: 1px solid #E2DFD7;
+      padding-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .header h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+    .header span { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: #6E6C64; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E2DFD7;
+      border-radius: 10px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .tag {
+      display: inline-block;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1B4332;
+      background: #E8F2EC;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    .headline {
+      font-size: 38px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #151513;
+      margin-bottom: 14px;
+    }
+    .body {
+      font-size: 15px;
+      line-height: 1.55;
+      color: #3A3934;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #E2DFD7;
+      padding-top: 16px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+    }
+    .btn {
+      background: #1B4332;
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .opt-a .headline { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; }
+    .opt-a .body, .opt-a .btn { font-family: "Onest", sans-serif; }
+
+    .opt-b .headline { font-family: "Fraunces", serif; font-weight: 500; font-variation-settings: "SOFT" 50; }
+    .opt-b .body, .opt-b .btn { font-family: "Work Sans", sans-serif; }
+
+    .opt-c .headline { font-family: "Syne", sans-serif; font-weight: 700; letter-spacing: -0.035em; font-size: 35px; }
+    .opt-c .body, .opt-c .btn { font-family: "Manrope", sans-serif; }
+
+    .opt-d .headline { font-family: "Archivo", sans-serif; font-weight: 600; letter-spacing: -0.03em; }
+    .opt-d .body, .opt-d .btn { font-family: "Public Sans", sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Coffer Typography Comparison (4 Pairings on Sovereign Paper)</h1>
+    <span>#F7F5F0 + #1B4332</span>
+  </div>
+  <div class="grid">
+    <div class="card opt-a">
+      <div>
+        <div class="tag">A. Bricolage Grotesque + Onest (Recommended)</div>
+        <div class="headline">Private tenders for modern treasuries.</div>
+        <div class="body">Collect sealed vendor quotes without leaking prices, enforce hard budget caps, and settle the winning bid automatically on delivery.</div>
+      </div>
+      <div class="meta">
+        <span>$0.00 locked · 0.50% fee</span>
+        <span class="btn">Open workspace</span>
+      </div>
+    </div>
+
+    <div class="card opt-b">
+      <div>
+        <div class="tag">B. Fraunces Soft Serif + Work Sans</div>
+        <div class="headline">Private tenders for modern treasuries.</div>
+        <div class="body">Collect sealed vendor quotes without leaking prices, enforce hard budget caps, and settle the winning bid automatically on delivery.</div>
+      </div>
+      <div class="meta">
+        <span>$0.00 locked · 0.50% fee</span>
+        <span class="btn">Open workspace</span>
+      </div>
+    </div>
+
+    <div class="card opt-c">
+      <div>
+        <div class="tag">C. Syne Architectural + Manrope</div>
+        <div class="headline">Private tenders for modern treasuries.</div>
+        <div class="body">Collect sealed vendor quotes without leaking prices, enforce hard budget caps, and settle the winning bid automatically on delivery.</div>
+      </div>
+      <div class="meta">
+        <span>$0.00 locked · 0.50% fee</span>
+        <span class="btn">Open workspace</span>
+      </div>
+    </div>
+
+    <div class="card opt-d">
+      <div>
+        <div class="tag">D. Archivo Swiss Banking + Public Sans</div>
+        <div class="headline">Private tenders for modern treasuries.</div>
+        <div class="body">Collect sealed vendor quotes without leaking prices, enforce hard budget caps, and settle the winning bid automatically on delivery.</div>
+      </div>
+      <div class="meta">
+        <span>$0.00 locked · 0.50% fee</span>
+        <span class="btn">Open workspace</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

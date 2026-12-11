@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Concept H — Sheared Monolith</title>
+  <!-- Ultra-minimal Swiss architectural T: slanted top seal + offset grounded pillar -->
+  <path fill="#000000" d="
+    M 40 44
+    H 216
+    L 192 92
+    H 40
+    Z
+  "/>
+  <path fill="#000000" d="
+    M 96 112
+    H 152
+    V 212
+    H 96
+    Z
+  "/>
+</svg>

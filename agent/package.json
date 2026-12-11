@@ -1,0 +1,15 @@
+{
+  "name": "silenttender-agent",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Autonomous Buyer and Vendor AI Procurement Agent Runner for SilentTender on QDay Aevum (Chain ID 44005)",
+  "scripts": {
+    "run:local": "node src/run-auction.mjs --network local",
+    "run:aevum": "node src/run-auction.mjs --network aevum",
+    "mcp": "node src/mcp-server.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "viem": "^2.23.0"
+  }
+}

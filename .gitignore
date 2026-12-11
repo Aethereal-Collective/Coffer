@@ -1,0 +1,34 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+demo/.demo-keys.json
+
+# Foundry build artifacts
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+
+# Node & web builds
+node_modules/
+web/dist/
+web/.vite/
+agent/node_modules/
+demo/raw/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Supabase CLI temp
+supabase/.temp/
+
+# Public repo hygiene: exclude local AI skill assets, recorded demo media, telemetry
+.agents/
+.github/modernize/
+demo/
+*.mp3
+web/test-results/
+web/playwright-report/

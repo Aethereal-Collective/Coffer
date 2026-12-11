@@ -1,0 +1,18 @@
+<svg fill="#000000" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>SilentTender</title>
+  
+  <!-- Two bold asymmetric geometric wedges forming an abstract sealed S-slit -->
+  <path fill="#000000" d="
+    M 48 44
+    H 216
+    L 168 116
+    H 48
+    Z
+  "/>
+  <path fill="#000000" d="
+    M 88 140
+    H 208
+    V 212
+    H 40
+    Z
+  "/>
+</svg>

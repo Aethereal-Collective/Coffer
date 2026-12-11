@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Concept D — Eclipse Seal</title>
+  <!-- Perfect circle (r=96) cleanly sliced at 45 degrees into a sealed upper dome and precision reveal bands -->
+  <defs>
+    <clipPath id="circle-clip">
+      <circle cx="128" cy="128" r="96"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#circle-clip)" fill="#000000">
+    <!-- Upper sealed hemisphere (45-deg diagonal) -->
+    <polygon points="0,0 256,0 256,40 40,256 0,256"/>
+    <!-- Middle reveal band -->
+    <polygon points="62,256 256,62 256,96 96,256"/>
+    <!-- Lower lowest-bid sliver -->
+    <polygon points="118,256 256,118 256,144 144,256"/>
+    <!-- Final precision dot-wedge -->
+    <polygon points="166,256 256,166 256,256"/>
+  </g>
+</svg>

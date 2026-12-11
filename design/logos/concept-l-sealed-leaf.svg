@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Logo L — Sealed Leaf</title>
+  <!-- Two opposing quarter-circle petals forming a refined organic-geometric seal with a diagonal negative-space channel -->
+  <path fill="#000000" d="
+    M 40 160
+    A 116 116 0 0 1 156 44
+    H 216
+    V 104
+    A 116 116 0 0 1 100 220
+    H 40
+    Z
+    M 76 184
+    L 184 76
+    L 164 56
+    L 56 164
+    Z
+  " fill-rule="evenodd"/>
+</svg>

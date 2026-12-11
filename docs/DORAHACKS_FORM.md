@@ -33,7 +33,7 @@ AI, Stablecoin, Payments, Post-Quantum, Solidity, Foundry, DeFi, Procurement
 
 **Logo (square)**
 ```
-design/logos/coffer-kit/icon-512.png
+design/marketing/coffer-icon-gold-512.png
 ```
 
 **Cover / banner**

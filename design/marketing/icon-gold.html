@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1024px; height: 1024px; overflow: hidden; background: transparent; }
+      .tile {
+        position: relative;
+        width: 1024px;
+        height: 1024px;
+        border-radius: 232px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 30% 16%, rgba(255, 255, 255, 0.4), transparent 34%),
+          radial-gradient(circle at 82% 92%, rgba(20, 35, 45, 0.16), transparent 46%),
+          linear-gradient(145deg, #f4dc7a 0%, #e8c547 48%, #c9a62e 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .grid {
+        position: absolute; inset: 0;
+        background-image:
+          linear-gradient(rgba(11, 13, 16, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(11, 13, 16, 0.06) 1px, transparent 1px);
+        background-size: 74px 74px;
+        mask-image: radial-gradient(circle at 50% 45%, #000 8%, transparent 68%);
+        -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 8%, transparent 68%);
+      }
+      .ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(11, 13, 16, 0.14);
+      }
+      .r1 { width: 760px; height: 760px; }
+      .r2 { width: 560px; height: 560px; border-color: rgba(11, 13, 16, 0.08); }
+      .mark {
+        position: relative;
+        z-index: 2;
+        width: 560px;
+        height: 560px;
+        color: #0b0d10;
+        filter: drop-shadow(0 22px 44px rgba(11, 13, 16, 0.18));
+      }
+      .inner-border {
+        position: absolute;
+        inset: 18px;
+        border-radius: 214px;
+        border: 1px solid rgba(11, 13, 16, 0.12);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tile">
+      <div class="grid"></div>
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <svg class="mark" viewBox="0 0 256 256" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M 193.05 62.95 A 92 92 0 1 0 193.05 193.05 L 164.77 164.77 A 52 52 0 1 1 164.77 91.23 Z"
+        />
+        <circle cx="128" cy="128" r="22" fill="currentColor" />
+      </svg>
+      <div class="inner-border"></div>
+    </div>
+  </body>
+</html>

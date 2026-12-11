@@ -111,7 +111,7 @@ Brand assets for the submission:
 
 - DoraHacks banner: `design/marketing/coffer-banner-1500x500.png` (2x: `coffer-banner-3000x1000@2x.png`)
 - YouTube thumbnail: `design/marketing/coffer-thumbnail-1280x720.png` (2x: `coffer-thumbnail-2560x1440@2x.png`)
-- BUIDL logo: `design/logos/coffer-kit/icon-512.png`
+- BUIDL logo: `design/marketing/coffer-icon-gold-512.png` (dark variant: `coffer-icon-dark-512.png`)
 
 The local submission package includes a recorded walkthrough at `demo/coffer-demo-onchain-final.mp4` (about 20 MB, 1080p; `demo/` is intentionally excluded from the public repo and must be uploaded separately). It covers the landing page, buyer/vendor/delegate/stranger roles, sealed bids, over-budget rejection, settlement, and explorer receipts.
 

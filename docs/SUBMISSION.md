@@ -5,7 +5,7 @@ Chain: QDay Aevum Testnet (Chain ID `44005`)
 
 Fill the three placeholders below before submitting:
 
-- `YOUR_GITHUB_URL` — public repo
+- `YOUR_GITHUB_URL` — `https://github.com/Aethereal-Collective/Coffer`
 - `YOUR_VIDEO_URL` — YouTube (unlisted) / Loom / DoraHacks upload
 - `YOUR_LIVE_URL` — Vercel deployment (or paste the recorded demo if a live URL is not ready)
 
@@ -34,7 +34,7 @@ AI, Stablecoin, Payments, Post-Quantum, Solidity, Foundry, DeFi, Procurement
 **Links**
 
 ```
-GitHub: YOUR_GITHUB_URL
+GitHub: https://github.com/Aethereal-Collective/Coffer
 Demo video: YOUR_VIDEO_URL
 Live demo: YOUR_LIVE_URL
 ```
@@ -107,7 +107,13 @@ Coffer separates private price discovery, deterministic on-chain verification, a
 
 ## 3. Demo video (required)
 
-The repo already contains a recorded walkthrough: `demo/coffer-demo-onchain-final.mp4` (about 20 MB, 1080p). It covers the landing page, buyer/vendor/delegate/stranger roles, sealed bids, over-budget rejection, settlement, and explorer receipts.
+Brand assets for the submission:
+
+- DoraHacks banner: `design/marketing/coffer-banner-1500x500.png` (2x: `coffer-banner-3000x1000@2x.png`)
+- YouTube thumbnail: `design/marketing/coffer-thumbnail-1280x720.png` (2x: `coffer-thumbnail-2560x1440@2x.png`)
+- BUIDL logo: `design/logos/coffer-kit/icon-512.png`
+
+The local submission package includes a recorded walkthrough at `demo/coffer-demo-onchain-final.mp4` (about 20 MB, 1080p; `demo/` is intentionally excluded from the public repo and must be uploaded separately). It covers the landing page, buyer/vendor/delegate/stranger roles, sealed bids, over-budget rejection, settlement, and explorer receipts.
 
 Fastest upload path (pick one):
 

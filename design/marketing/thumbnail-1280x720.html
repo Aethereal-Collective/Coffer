@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap");
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; }
+      body {
+        font-family: "Outfit", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+        background: #08090b;
+        color: #f4f1ea;
+      }
+      .thumb {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        padding: 50px 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          radial-gradient(circle at 85% 22%, rgba(232, 197, 71, 0.18), transparent 40%),
+          radial-gradient(circle at 8% 100%, rgba(212, 217, 245, 0.12), transparent 46%),
+          linear-gradient(135deg, #0b0d10 0%, #10141a 55%, #08090b 100%);
+      }
+      .grid {
+        position: absolute; inset: 0;
+        background-image:
+          linear-gradient(rgba(244, 241, 234, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(244, 241, 234, 0.05) 1px, transparent 1px);
+        background-size: 54px 54px;
+        mask-image: radial-gradient(ellipse at 60% 40%, #000 10%, transparent 74%);
+        -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 10%, transparent 74%);
+      }
+      .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(232, 197, 71, 0.16); }
+      .r1 { width: 900px; height: 900px; right: -320px; top: -240px; }
+      .r2 { width: 640px; height: 640px; right: -190px; top: -110px; border-color: rgba(244, 241, 234, 0.09); }
+      .r3 { width: 380px; height: 380px; right: -60px; top: 30px; border-color: rgba(200, 228, 216, 0.14); }
+
+      header { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; }
+      .brand { display: flex; align-items: center; gap: 14px; }
+      .mark { width: 44px; height: 44px; color: #e8c547; }
+      .wordmark { font-size: 36px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+      .tag {
+        padding: 8px 14px;
+        border: 1px solid rgba(232, 197, 71, 0.45);
+        border-radius: 999px;
+        font-family: "IBM Plex Mono", "Cascadia Mono", monospace;
+        font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+        color: #e8c547; background: rgba(232, 197, 71, 0.07);
+      }
+
+      .hero { position: relative; z-index: 2; margin-top: 6px; }
+      .eyebrow {
+        font-family: "IBM Plex Mono", "Cascadia Mono", monospace;
+        font-size: 13px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+        color: #a3a198;
+      }
+      h1 {
+        margin: 18px 0 0;
+        font-size: 116px;
+        line-height: 0.9;
+        letter-spacing: -0.06em;
+        font-weight: 900;
+        color: #f4f1ea;
+      }
+      h1 .line2 { color: #e8c547; }
+      .lede {
+        margin: 24px 0 0;
+        max-width: 720px;
+        font-size: 24px;
+        line-height: 1.36;
+        color: #b9b5ac;
+      }
+      .lede strong { color: #f4f1ea; font-weight: 600; }
+
+      .bottom { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
+      .stats { display: flex; gap: 12px; }
+      .stat {
+        min-width: 190px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        border: 1px solid rgba(244, 241, 234, 0.12);
+        background: rgba(19, 23, 29, 0.85);
+      }
+      .stat .k {
+        font-family: "IBM Plex Mono", "Cascadia Mono", monospace;
+        font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #8e8b84;
+      }
+      .stat .v { margin-top: 6px; font-family: "IBM Plex Mono", "Cascadia Mono", monospace; font-size: 26px; font-weight: 700; color: #f4f1ea; }
+      .stat.gold { border-color: rgba(232, 197, 71, 0.4); background: rgba(232, 197, 71, 0.08); }
+      .stat.gold .v { color: #e8c547; }
+      .stat.mint .v { color: #c8e4d8; }
+
+      .seal-card {
+        width: 380px;
+        border-radius: 22px;
+        border: 1px solid rgba(232, 197, 71, 0.38);
+        background: linear-gradient(160deg, rgba(232, 197, 71, 0.10), rgba(10, 12, 15, 0.96));
+        padding: 20px 22px;
+        box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+      }
+      .seal-head { display: flex; align-items: center; justify-content: space-between; }
+      .seal-title { font-family: "IBM Plex Mono", "Cascadia Mono", monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #e8c547; }
+      .seal-status { padding: 5px 9px; border-radius: 999px; background: #e8c547; color: #141414; font-family: "IBM Plex Mono", "Cascadia Mono", monospace; font-size: 9px; font-weight: 700; }
+      .seal-big { margin-top: 14px; font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+      .seal-big span { color: #e8c547; }
+      .seal-sub { margin-top: 10px; font-family: "IBM Plex Mono", "Cascadia Mono", monospace; font-size: 11px; line-height: 1.6; color: #9d9a93; }
+    </style>
+  </head>
+  <body>
+    <div class="thumb">
+      <div class="grid"></div>
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+
+      <header>
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 256 256" aria-hidden="true">
+            <path fill="currentColor" d="M 193.05 62.95 A 92 92 0 1 0 193.05 193.05 L 164.77 164.77 A 52 52 0 1 1 164.77 91.23 Z" />
+            <circle cx="128" cy="128" r="22" fill="currentColor" />
+          </svg>
+          <div class="wordmark">coffer</div>
+        </div>
+        <div class="tag">QDay Aevum · 44005</div>
+      </header>
+
+      <div class="hero">
+        <div class="eyebrow">Sealed-bid procurement on-chain</div>
+        <h1>Sealed bids.<br /><span class="line2">Fair price.</span></h1>
+        <p class="lede">
+          <strong>Private quotes.</strong> Deterministic lowest-bid settlement.
+          Zero buyer lockup. Prompt-injection bids rejected on-chain.
+        </p>
+      </div>
+
+      <div class="bottom">
+        <div class="stats">
+          <div class="stat gold">
+            <div class="k">Winning bid</div>
+            <div class="v">1.20 tUSD8</div>
+          </div>
+          <div class="stat mint">
+            <div class="k">Buyer lockup</div>
+            <div class="v">$0.00</div>
+          </div>
+          <div class="stat">
+            <div class="k">Over-cap bid</div>
+            <div class="v">Rejected</div>
+          </div>
+        </div>
+
+        <div class="seal-card">
+          <div class="seal-head">
+            <div class="seal-title">Live proof · RFP #1</div>
+            <div class="seal-status">SETTLED</div>
+          </div>
+          <div class="seal-big"><span>40%</span> saved</div>
+          <div class="seal-sub">
+            EIP-3009 gasless settlement<br />
+            WOTS+ post-quantum award seal<br />
+            explorer-test.qday.info
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

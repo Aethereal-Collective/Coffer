@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/coffer-auth.ts": {
+      "maxDuration": 10
+    }
+  },
   "rewrites": [
     {
       "source": "/((?!api/).*)",

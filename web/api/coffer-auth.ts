@@ -1,4 +1,4 @@
-import { verifyWalletLogin } from "../server/cofferAuth";
+import { verifyWalletLogin } from "./_lib/cofferAuth";
 
 const ALLOWED_ORIGINS = (process.env.APP_ORIGIN ?? "")
   .split(",")

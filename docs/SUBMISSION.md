@@ -1,6 +1,6 @@
 # Submission Kit — Coffer (SilentTender Protocol)
 
-QDay Aevum Builder Challenge #1 · Track: Open Innovation
+QDay Aevum Builder Challenge #1 · Primary track: Decentralized Payments · Also fits: Confirmation of Payee, Native AI Assistants
 Chain: QDay Aevum Testnet (Chain ID `44005`)
 
 Fill the three placeholders below before submitting:
@@ -150,5 +150,5 @@ If the Supabase secret key is invalid the server auth endpoint returns 401. The 
 - [ ] Demo video plays and shows at least one explorer tx.
 - [ ] Contract links open on `explorer-test.qday.info`.
 - [ ] DoraHacks project has GitHub URL, video URL, live URL, tags, cover image.
-- [ ] Team members added; track = Open Innovation.
+- [ ] Team members added; track = Decentralized Payments (secondary: Confirmation of Payee, Native AI Assistants).
 - [ ] Submit before the deadline; keep a screenshot of the confirmation.

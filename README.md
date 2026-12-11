@@ -2,7 +2,7 @@
 
 **Privacy-preserving sealed-bid reverse auction & procurement protocol for AI agents and B2B teams on QDay Aevum (Chain ID `44005`).**
 
-Built for **QDay Aevum Builder Challenge #1** (Track: **Open Innovation**).
+Built for **QDay Aevum Builder Challenge #1** (Track: **Decentralized Payments**; also fits **Confirmation of Payee** and **Native AI Assistants**).
 
 > Submission kit (pitch copy, video checklist, deploy steps): [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
 

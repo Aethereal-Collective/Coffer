@@ -1,6 +1,6 @@
 # DoraHacks Submission — Copy/Paste Sheet
 
-Hackathon: **QDay Aevum Builder Challenge #1** · Track: **Open Innovation**
+Hackathon: **QDay Aevum Builder Challenge #1** · Primary track: **Decentralized Payments** · Also fits: **Confirmation of Payee**, **Native AI Assistants**
 Repo: `https://github.com/Aethereal-Collective/Coffer`
 
 Replace only these two values:
@@ -23,7 +23,11 @@ Sealed-bid procurement and agentic stablecoin settlement on QDay Aevum: private 
 
 **Category / Track**
 ```
-Open Innovation
+Decentralized Payments
+```
+If the form allows multiple tracks, also add:
+```
+Confirmation of Payee, Native AI Assistants
 ```
 
 **Tags**
@@ -225,5 +229,5 @@ design/marketing/coffer-thumbnail-1280x720.png
 - [ ] Live URL added (or on-chain explorer link used).
 - [ ] Logo + cover uploaded.
 - [ ] Team members added.
-- [ ] Track selected: Open Innovation.
+- [ ] Track selected: Decentralized Payments (secondary: Confirmation of Payee, Native AI Assistants).
 - [ ] Submit before deadline and screenshot the confirmation.

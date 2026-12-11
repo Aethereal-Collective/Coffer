@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coffer — Public Docs | SilentTender Protocol</title>
+    <meta
+      name="description"
+      content="Coffer (SilentTender Protocol): sealed-bid procurement and agentic stablecoin settlement on QDay Aevum. Guides, architecture, security, contracts and live app screenshots."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #08090b;
+        --surface: #0f1216;
+        --surface-2: #13171d;
+        --border: rgba(244, 241, 234, 0.12);
+        --border-strong: rgba(244, 241, 234, 0.2);
+        --fg: #f4f1ea;
+        --fg-body: #cfcbc2;
+        --muted: #a3a198;
+        --gold: #e8c547;
+        --mint: #c8e4d8;
+        --lilac: #d4d9f5;
+        --peach: #f4d5b6;
+        --rose: #f5c6c6;
+        --radius: 18px;
+        --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+        --sans: "Outfit", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 82% -10%, rgba(232, 197, 71, 0.10), transparent 36%),
+          radial-gradient(circle at 0% 100%, rgba(200, 228, 216, 0.06), transparent 40%),
+          var(--bg);
+        color: var(--fg);
+        font-family: var(--sans);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--gold); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      code, pre { font-family: var(--mono); }
+      code {
+        background: rgba(244, 241, 234, 0.07);
+        border: 1px solid var(--border);
+        padding: 1px 6px;
+        border-radius: 6px;
+        font-size: 0.86em;
+        color: var(--fg);
+      }
+      pre {
+        margin: 14px 0;
+        padding: 16px 18px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: #0b0e12;
+        overflow-x: auto;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #d9d5cc;
+      }
+      pre code { background: none; border: 0; padding: 0; color: inherit; }
+      h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.03em; margin: 0; }
+      h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; }
+      h3 { font-size: 1.2rem; font-weight: 700; margin-top: 26px; }
+      h4 { font-size: 1rem; font-weight: 700; margin-top: 18px; }
+      p { margin: 12px 0; color: var(--fg-body); }
+      ul, ol { color: var(--fg-body); padding-left: 22px; }
+      li { margin: 7px 0; }
+      strong { color: var(--fg); }
+      .wrap { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+
+      /* Top bar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(14px);
+        background: rgba(8, 9, 11, 0.78);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        height: 66px;
+      }
+      .brand { display: flex; align-items: center; gap: 11px; color: var(--fg); }
+      .brand svg { width: 30px; height: 30px; color: var(--gold); }
+      .brand b { font-size: 22px; font-weight: 800; letter-spacing: -0.05em; }
+      .brand span {
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        border-left: 1px solid var(--border-strong);
+        padding-left: 12px;
+      }
+      .top-links { display: flex; align-items: center; gap: 18px; font-size: 13px; }
+      .top-links a { color: var(--fg-body); }
+      .top-links a:hover { color: var(--fg); }
+      .top-links .btn {
+        color: #141414;
+        background: var(--gold);
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-weight: 700;
+      }
+
+      /* Hero */
+      .hero { padding: 72px 0 34px; }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .hero h1 {
+        margin-top: 14px;
+        font-size: clamp(2.6rem, 6.4vw, 5rem);
+        font-weight: 900;
+        letter-spacing: -0.055em;
+        max-width: 22ch;
+      }
+      .hero h1 span { color: var(--lilac); }
+      .hero p {
+        max-width: 760px;
+        font-size: clamp(1rem, 1.6vw, 1.2rem);
+        color: var(--muted);
+      }
+      .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+      .pill {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--fg-body);
+        border: 1px solid var(--border);
+        background: rgba(244, 241, 234, 0.03);
+        border-radius: 999px;
+        padding: 7px 12px;
+      }
+      .pill.gold { border-color: rgba(232, 197, 71, 0.5); color: var(--gold); background: rgba(232, 197, 71, 0.07); }
+
+      /* Layout */
+      .layout {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 42px;
+        padding: 26px 0 90px;
+      }
+      .toc {
+        position: sticky;
+        top: 88px;
+        align-self: start;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: rgba(15, 18, 22, 0.7);
+        padding: 16px;
+      }
+      .toc-title {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+      .toc a {
+        display: block;
+        color: var(--fg-body);
+        font-size: 13px;
+        padding: 5px 0;
+      }
+      .toc a:hover { color: var(--gold); text-decoration: none; }
+      main { min-width: 0; }
+      section { scroll-margin-top: 86px; padding: 30px 0; border-bottom: 1px solid var(--border); }
+      section:last-child { border-bottom: 0; }
+      .lead { font-size: 1.05rem; color: var(--fg-body); max-width: 760px; }
+
+      .cards { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
+      .card {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: linear-gradient(160deg, rgba(19, 23, 29, 0.9), rgba(11, 14, 18, 0.9));
+        padding: 18px 18px 16px;
+      }
+      .card h4 { margin: 0 0 6px; font-size: 15px; }
+      .card p { margin: 0; font-size: 13px; color: var(--muted); }
+      .card .tag { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+
+      .steps { display: grid; gap: 10px; margin-top: 18px; }
+      .step {
+        display: grid;
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: rgba(19, 23, 29, 0.6);
+        padding: 14px 16px;
+      }
+      .step .n {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        background: var(--gold);
+        color: #141414;
+        font-family: var(--mono);
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .step h4 { margin: 0 0 3px; }
+      .step p { margin: 0; font-size: 13px; }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 16px;
+        font-size: 13px;
+      }
+      th, td {
+        text-align: left;
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th { color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+      td { color: var(--fg-body); }
+      td code { font-size: 11px; }
+
+      .callout {
+        border: 1px solid rgba(232, 197, 71, 0.35);
+        background: rgba(232, 197, 71, 0.06);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin: 16px 0;
+        font-size: 13px;
+        color: var(--fg-body);
+      }
+      .callout strong { color: var(--gold); }
+
+      .gallery { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
+      figure {
+        margin: 0;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--surface-2);
+      }
+      figure a { display: block; }
+      figure img { display: block; width: 100%; height: auto; }
+      figcaption {
+        padding: 11px 14px;
+        font-size: 12px;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+      }
+      figcaption b { color: var(--fg); display: block; font-size: 13px; margin-bottom: 2px; }
+      .gallery .wide { grid-column: 1 / -1; }
+
+      .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+      .kv { font-size: 13px; }
+      .kv div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+      .kv span:first-child { color: var(--muted); }
+      .kv span:last-child { font-family: var(--mono); font-size: 11px; color: var(--fg); text-align: right; word-break: break-all; }
+
+      footer { border-top: 1px solid var(--border); padding: 28px 0 46px; color: var(--muted); font-size: 12px; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+
+      @media (max-width: 960px) {
+        .layout { grid-template-columns: 1fr; gap: 18px; }
+        .toc { position: static; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+        .toc-title { width: 100%; }
+        .toc a { padding: 2px 0; }
+      }
+      @media (max-width: 720px) {
+        .cards, .gallery, .two-col { grid-template-columns: 1fr; }
+        .brand span { display: none; }
+        .top-links { gap: 12px; }
+        .top-links a:not(.btn) { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="/">
+          <svg viewBox="0 0 256 256" aria-hidden="true">
+            <path fill="currentColor" d="M 193.05 62.95 A 92 92 0 1 0 193.05 193.05 L 164.77 164.77 A 52 52 0 1 1 164.77 91.23 Z" />
+            <circle cx="128" cy="128" r="22" fill="currentColor" />
+          </svg>
+          <b>coffer</b>
+          <span>SilentTender Protocol</span>
+        </a>
+        <nav class="top-links">
+          <a href="https://coffer.aethereal.top/">Open app</a>
+          <a href="https://github.com/Aethereal-Collective/Coffer" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://explorer-test.qday.info/address/0xD91406FC2B55259DaAB44763ce51b38E3783dD7B" target="_blank" rel="noreferrer">Explorer</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap hero">
+      <div class="eyebrow">Public documentation · QDay Aevum Testnet · Chain ID 44005</div>
+      <h1>Sealed-bid procurement with <span>real stablecoin settlement.</span></h1>
+      <p>
+        Coffer is a privacy-preserving procurement protocol for buyers, vendors and AI agents.
+        Vendors submit sealed quotes, the contract deterministically settles the lowest valid bid,
+        and the buyer keeps 100% of tUSD8 until award. No demos, no fake balances — every tender
+        action is a real QDay Aevum transaction.
+      </p>
+      <div class="pills">
+        <span class="pill gold">Live app · coffer.aethereal.top</span>
+        <span class="pill">tUSD8 · EIP-3009</span>
+        <span class="pill">WOTS+ post-quantum freeze</span>
+        <span class="pill">42 contract tests</span>
+        <span class="pill">Open source · MIT</span>
+      </div>
+    </div>
+
+    <div class="wrap layout">
+      <aside class="toc">
+        <div class="toc-title">Contents</div>
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#guides">Guides</a>
+        <a href="#buyer">Buyer guide</a>
+        <a href="#vendor">Vendor guide</a>
+        <a href="#delegate">Delegate &amp; AI agents</a>
+        <a href="#screenshots">App screenshots</a>
+        <a href="#security">Security</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#contracts">Contracts</a>
+        <a href="#run">Run locally</a>
+        <a href="#faq">FAQ</a>
+      </aside>
+
+      <main>
+        <section id="overview">
+          <h2>Overview</h2>
+          <p class="lead">
+            Public procurement leaks every quote. On a transparent chain, the last vendor can
+            undercut by $0.01 and destroy price discovery. AI agents that read untrusted proposals
+            are exposed to prompt injection. Traditional escrow locks the buyer's full budget even
+            when the winning bid is 40% cheaper.
+          </p>
+          <p>
+            Coffer separates <strong>private price discovery</strong>, <strong>deterministic on-chain verification</strong>
+            and <strong>zero-lockup settlement</strong>:
+          </p>
+          <ul>
+            <li>Vendors publish only a sealed <code>keccak256</code> commitment plus a refundable bond.</li>
+            <li>At reveal, the contract verifies the hash, rejects over-budget bids and selects the lowest valid bid.</li>
+            <li>At award, only the exact winning bid is pulled from the buyer via EIP-3009 or ERC-20.</li>
+            <li>Delivery is anchored on-chain; payment releases automatically after buyer confirmation or the review window.</li>
+          </ul>
+          <div class="callout">
+            <strong>Built for the QDay Aevum Builder Challenge #1.</strong>
+            Primary track: Decentralized Payments. Also fits Confirmation of Payee and Native AI Assistants.
+          </div>
+        </section>
+
+        <section id="features">
+          <h2>Features</h2>
+          <div class="cards">
+            <div class="card">
+              <div class="tag">Privacy</div>
+              <h4>Sealed quotes</h4>
+              <p>Bids are hidden behind a commit-reveal hash until the reveal window opens. No front-running, no last-second undercutting.</p>
+            </div>
+            <div class="card">
+              <div class="tag">Capital efficiency</div>
+              <h4>Zero buyer lockup</h4>
+              <p>The buyer keeps 100% of tUSD8 in their wallet during commit and reveal. Only the exact winning bid is pulled at award.</p>
+            </div>
+            <div class="card">
+              <div class="tag">Deterministic</div>
+              <h4>Lowest valid bid wins</h4>
+              <p>Winner selection and the budget ceiling run in Solidity. Over-budget bids are rejected and logged on-chain.</p>
+            </div>
+            <div class="card">
+              <div class="tag">Payments</div>
+              <h4>EIP-3009 gasless settlement</h4>
+              <p>Exact winning bid is pulled with <code>receiveWithAuthorization</code>, or standard <code>approve + transferFrom</code>.</p>
+            </div>
+            <div class="card">
+              <div class="tag">AI controls</div>
+              <h4>Scoped agent mandates</h4>
+              <p>Per-RFP cap, rolling 24h cap, lifetime cap, expiry, verified-vendor rule, and a 1-transaction kill switch.</p>
+            </div>
+            <div class="card">
+              <div class="tag">Post-quantum</div>
+              <h4>WOTS+ emergency freeze</h4>
+              <p>A 16-leaf WOTS+ Merkle root and on-chain verifier let anyone with the recovery key freeze a compromised mandate without the ECDSA owner key.</p>
+            </div>
+            <div class="card">
+              <div class="tag">Trust</div>
+              <h4>Confirmation of Payee</h4>
+              <p>Vendor handles are strict ASCII, payout changes wait 24 hours, and completions/slashes are recorded on-chain.</p>
+            </div>
+            <div class="card">
+              <div class="tag">Audit</div>
+              <h4>Transaction-linked activity</h4>
+              <p>Every tender, quote, mandate and payout event links to its explorer receipt in the Activity ledger.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="how">
+          <h2>How it works</h2>
+          <div class="steps">
+            <div class="step"><div class="n">01</div><div><h4>Buyer opens an RFP</h4><p>Title, spec hash, hard max budget, bid bond and commit/reveal/delivery windows. $0 locked upfront.</p></div></div>
+            <div class="step"><div class="n">02</div><div><h4>Vendors commit sealed bids</h4><p>Each vendor sends <code>keccak256(rfpId, vendor, bidAmount, proposalHash, salt)</code> and approves the refundable bond.</p></div></div>
+            <div class="step"><div class="n">03</div><div><h4>Reveal window</h4><p>Vendors reveal amount + proposal + salt. The contract verifies the hash and rejects any bid above <code>maxBudget</code>.</p></div></div>
+            <div class="step"><div class="n">04</div><div><h4>Award &amp; settle</h4><p>The lowest valid bid is selected deterministically. The exact winning bid is pulled via EIP-3009 or ERC-20.</p></div></div>
+            <div class="step"><div class="n">05</div><div><h4>Delivery proof</h4><p>The winning vendor anchors a delivery hash before the deadline.</p></div></div>
+            <div class="step"><div class="n">06</div><div><h4>Confirm &amp; release</h4><p>Buyer confirms and 99.5% goes to the vendor (0.5% fee). A silent buyer triggers auto-release after the review window.</p></div></div>
+          </div>
+          <div class="callout">
+            Unrevealed griefing bids are slashed to the buyer. Honest losing vendors recover 100% of their bond.
+            If the winner misses delivery, the buyer reclaims escrow + bond.
+          </div>
+        </section>
+
+        <section id="guides">
+          <h2>Guides</h2>
+          <p class="lead">The live app is at <a href="https://coffer.aethereal.top/">https://coffer.aethereal.top/</a>. You need a wallet on QDay Aevum Testnet (Chain ID 44005), testnet tQDAY for gas and tUSD8 for bonds.</p>
+          <h3>Wallet setup</h3>
+          <ol>
+            <li>Install MetaMask or Rabby.</li>
+            <li>Add QDay Aevum Testnet: RPC <code>https://rpc-test.qday.info</code>, Chain ID <code>44005</code>, explorer <code>https://explorer-test.qday.info</code>.</li>
+            <li>Get testnet funds from <a href="https://faucet.qday.info" target="_blank" rel="noreferrer">faucet.qday.info</a> or the QDay Discord <code>/faucet</code>.</li>
+            <li>Sign in with the wallet. First-time wallets choose Buyer or Vendor and create a profile.</li>
+          </ol>
+        </section>
+
+        <section id="buyer">
+          <h2>Buyer guide</h2>
+          <ol>
+            <li>Sign in and choose <strong>Buyer</strong> on first setup.</li>
+            <li>Open <strong>Tenders</strong> → <strong>New Tender</strong>. Set title, budget cap, vendor deposit and scope.</li>
+            <li>Approve the on-chain <code>createRFP</code> transaction. The tender is anchored to QDay Aevum.</li>
+            <li>Wait for vendors to commit. Quotes stay hidden.</li>
+            <li>Click <strong>Open Reveal Window</strong> after the commit deadline.</li>
+            <li>Review revealed quotes. Over-budget quotes are blocked automatically.</li>
+            <li>Click <strong>Settle Lowest Bid On-Chain</strong>. The contract pulls the exact winning bid.</li>
+            <li>When the vendor submits delivery, click <strong>Confirm &amp; Release Payment</strong>.</li>
+          </ol>
+          <p><strong>Spending limits:</strong> open <strong>Spending Limits</strong> to grant a delegate a per-tender, daily and lifetime cap. Freeze or revoke access at any time.</p>
+        </section>
+
+        <section id="vendor">
+          <h2>Vendor guide</h2>
+          <ol>
+            <li>Sign in with a fresh wallet and choose <strong>Vendor</strong> on first setup.</li>
+            <li>Open <strong>Vendors</strong> → claim a handle. Rules: 3–32 characters, lowercase <code>a-z 0-9 -</code>, no leading/trailing hyphen, no double hyphen.</li>
+            <li>Set a payout address and approve the on-chain <code>registerVendor</code> transaction.</li>
+            <li>The registry owner verifies the vendor on-chain. Status shows <strong>Pending verification</strong> until then.</li>
+            <li>Open an <strong>Open</strong> tender → enter your price and proposal → <strong>Submit Private Quote</strong>.</li>
+            <li>Approve the bid bond and commit transaction. Your price stays hidden.</li>
+            <li>After the buyer closes bidding, click <strong>Unlock My Quote</strong> during the reveal window.</li>
+            <li>If you win, submit the delivery proof. The buyer confirms and the payout goes to your on-chain payout wallet.</li>
+          </ol>
+          <div class="callout">
+            <strong>Payout changes:</strong> proposing a new payout address starts a 24-hour on-chain cooldown.
+            After the cooldown, click <strong>Finalize on-chain</strong> to execute the change.
+          </div>
+        </section>
+
+        <section id="delegate">
+          <h2>Delegate &amp; AI agents</h2>
+          <p>
+            A buyer can grant an AI procurement agent a scoped mandate with a per-RFP cap, rolling
+            24-hour cap, lifetime cap and expiry. The mandate is re-checked at settlement time, so a
+            revoked or frozen agent cannot settle anything.
+          </p>
+          <ul>
+            <li><strong>Open <strong>Spending Limits</strong> → add the delegate wallet and caps.</strong></li>
+            <li>The agent can open and award tenders only within those caps.</li>
+            <li><strong>Pause Access</strong> revokes instantly. <strong>Freeze with Recovery Key</strong> uses the WOTS+ post-quantum path.</li>
+            <li>Download the offline recovery seed once and store it offline. Anyone holding it can freeze the mandate.</li>
+          </ul>
+          <p>The repo also includes an autonomous agent runner, an MCP server with six tools, and an x402-style HTTP 402 gateway for agentic payments.</p>
+        </section>
+
+        <section id="screenshots">
+          <h2>App screenshots</h2>
+          <p class="lead">Captured from the live deployment on QDay Aevum Testnet. Click any image to open the full size.</p>
+          <div class="gallery">
+            <figure class="wide">
+              <a href="./screenshots/landing.png" target="_blank" rel="noreferrer"><img src="./screenshots/landing.png" alt="Coffer landing page" loading="lazy" /></a>
+              <figcaption><b>Landing page</b> Live on-chain tender proof read directly from QDay Aevum RFP #1.</figcaption>
+            </figure>
+            <figure>
+              <a href="./screenshots/login.png" target="_blank" rel="noreferrer"><img src="./screenshots/login.png" alt="Wallet sign-in" loading="lazy" /></a>
+              <figcaption><b>Wallet sign-in</b> Sign a message; no email or password.</figcaption>
+            </figure>
+            <figure>
+              <a href="./screenshots/onboarding.png" target="_blank" rel="noreferrer"><img src="./screenshots/onboarding.png" alt="First-time setup" loading="lazy" /></a>
+              <figcaption><b>First-time setup</b> Choose Buyer or Vendor once per wallet.</figcaption>
+            </figure>
+            <figure class="wide">
+              <a href="./screenshots/tenders.png" target="_blank" rel="noreferrer"><img src="./screenshots/tenders.png" alt="Tenders dashboard" loading="lazy" /></a>
+              <figcaption><b>Tenders dashboard</b> Real testnet tender, budget limits, stage filters and on-chain status.</figcaption>
+            </figure>
+            <figure>
+              <a href="./screenshots/new-tender.png" target="_blank" rel="noreferrer"><img src="./screenshots/new-tender.png" alt="New tender dialog" loading="lazy" /></a>
+              <figcaption><b>New tender</b> Hard budget cap, vendor deposit and scope summary.</figcaption>
+            </figure>
+            <figure>
+              <a href="./screenshots/vendors.png" target="_blank" rel="noreferrer"><img src="./screenshots/vendors.png" alt="Vendor directory" loading="lazy" /></a>
+              <figcaption><b>Vendor directory</b> Registry status, payout address and completed jobs.</figcaption>
+            </figure>
+            <figure>
+              <a href="./screenshots/vendor-register.png" target="_blank" rel="noreferrer"><img src="./screenshots/vendor-register.png" alt="Claim vendor handle" loading="lazy" /></a>
+              <figcaption><b>Claim a vendor handle</b> Unique lowercase handle and on-chain payout address.</figcaption>
+            </figure>
+            <figure>
+              <a href="./screenshots/limits.png" target="_blank" rel="noreferrer"><img src="./screenshots/limits.png" alt="Spending limits" loading="lazy" /></a>
+              <figcaption><b>Spending limits</b> Delegate caps, freeze, recovery key and revoke.</figcaption>
+            </figure>
+            <figure>
+              <a href="./screenshots/activity.png" target="_blank" rel="noreferrer"><img src="./screenshots/activity.png" alt="Activity ledger" loading="lazy" /></a>
+              <figcaption><b>Activity ledger</b> Every event links to its on-chain receipt.</figcaption>
+            </figure>
+            <figure>
+              <a href="./screenshots/profile.png" target="_blank" rel="noreferrer"><img src="./screenshots/profile.png" alt="Profile" loading="lazy" /></a>
+              <figcaption><b>Profile</b> Wallet identity, role and capabilities.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="security">
+          <h2>Security &amp; trust</h2>
+          <h3>Smart contract invariants</h3>
+          <table>
+            <thead><tr><th>Invariant</th><th>Enforcement</th></tr></thead>
+            <tbody>
+              <tr><td>Zero buyer lockup during bidding</td><td><code>createRFP</code> pulls 0 tUSD8; award pulls only <code>winningBid</code>.</td></tr>
+              <tr><td>Winner never exceeds max budget</td><td><code>revealBid</code> rejects <code>bidAmount &gt; maxBudget</code> and emits <code>BidRejectedOverBudget</code>.</td></tr>
+              <tr><td>Commit hash integrity</td><td><code>keccak256(abi.encodePacked(rfpId, vendor, bidAmount, proposalHash, salt))</code> must match.</td></tr>
+              <tr><td>Solvency</td><td>Pull-payment credits plus active escrow always covered by the contract tUSD8 balance.</td></tr>
+              <tr><td>One-time post-quantum leaves</td><td>Consumed WOTS+ leaf bitmap persists across cap reconfiguration.</td></tr>
+              <tr><td>Agent caps re-checked at settlement</td><td>Revoked, frozen or expired mandates cannot settle.</td></tr>
+            </tbody>
+          </table>
+          <h3>Contract test suite</h3>
+          <ul>
+            <li><strong>20</strong> unit and fuzz tests (256 runs each).</li>
+            <li><strong>12</strong> adversarial traps (front-running, prompt injection, sybil, replay, forged PQ signature, unauthorized settlement).</li>
+            <li><strong>2</strong> stateful invariants (128k calls): continuous solvency and <code>winningBid &le; maxBudget</code>.</li>
+            <li><strong>7</strong> post-quantum WOTS+ tests (forgery, one-time leaf replay, award sealing).</li>
+            <li><strong>1</strong> live fork test.</li>
+          </ul>
+          <h3>Web &amp; auth hardening</h3>
+          <ul>
+            <li>Wallet sign-in verifies an EIP-191 signature server-side; no browser-controlled identity headers.</li>
+            <li>One-time sign-in nonces are stored in <code>auth_nonces</code> and rejected on replay.</li>
+            <li>Supabase Row Level Security uses the server-signed JWT wallet claim.</li>
+            <li>Only <code>VITE_*</code> values are bundled; the Supabase secret key stays server-side.</li>
+            <li>The auth endpoint uses an <code>APP_ORIGIN</code> allowlist for CORS.</li>
+            <li>Every value-moving action requires a real QDay Aevum transaction before the index row is written.</li>
+          </ul>
+          <h3>Post-quantum recovery</h3>
+          <p>
+            The contract stores a 16-leaf WOTS+ Merkle root and verifies signatures on-chain.
+            A recovery leaf can freeze a mandate without the owner's ECDSA key. The used-leaf bitmap
+            prevents replay, and re-anchoring the same root preserves consumed leaves.
+          </p>
+        </section>
+
+        <section id="architecture">
+          <h2>Architecture</h2>
+          <div class="two-col">
+            <div>
+              <h3>On-chain</h3>
+              <ul>
+                <li><code>SilentTender.sol</code> — sealed-bid auction, mandates, EIP-3009 settlement, WOTS+ award sealing, pull-payment credits.</li>
+                <li><code>VendorRegistry.sol</code> — Confirmation of Payee, anti-lookalike handles, 24h payout cooldown, completions and slashes.</li>
+                <li><code>WOTSPQVerifier.sol</code> — WOTS+ / 16-leaf Merkle verifier.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Off-chain</h3>
+              <ul>
+                <li><strong>Web:</strong> Vite, React, TypeScript, Tailwind, viem.</li>
+                <li><strong>Index:</strong> Supabase Postgres with RLS; the contract remains the source of truth.</li>
+                <li><strong>Auth:</strong> server-side wallet signature verification and one-time nonces.</li>
+                <li><strong>Agents:</strong> Node.js runner, MCP server, x402-style gateway.</li>
+              </ul>
+            </div>
+          </div>
+          <h3>Transaction flow</h3>
+          <pre><code>Buyer ──createRFP──────────────▶ SilentTender
+Vendor ──commitBid (hash+bond)──▶ SilentTender
+Vendor ──revealBid──────────────▶ SilentTender  (lowest valid bid tracked)
+Buyer ──awardAndSettle─────────▶ SilentTender ──EIP-3009──▶ tUSD8
+Vendor ──submitDelivery────────▶ SilentTender
+Buyer ──confirmDelivery────────▶ SilentTender ──99.5%──▶ Vendor payout wallet
+                                 └──0.5%──▶ fee recipient</code></pre>
+          <p>
+            Off-chain index rows let the UI show a fast timeline, but every tender, bid, mandate and
+            vendor-registry write is anchored on-chain first. If the index disagrees, the chain wins.
+          </p>
+        </section>
+
+        <section id="contracts">
+          <h2>Contracts &amp; links</h2>
+          <table>
+            <thead><tr><th>Item</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Network</td><td>QDay Aevum Testnet · Chain ID <code>44005</code></td></tr>
+              <tr><td>RPC</td><td><code>https://rpc-test.qday.info</code></td></tr>
+              <tr><td>Explorer</td><td><a href="https://explorer-test.qday.info" target="_blank" rel="noreferrer">explorer-test.qday.info</a></td></tr>
+              <tr><td>SilentTender</td><td><a href="https://explorer-test.qday.info/address/0xD91406FC2B55259DaAB44763ce51b38E3783dD7B" target="_blank" rel="noreferrer"><code>0xD91406FC2B55259DaAB44763ce51b38E3783dD7B</code></a></td></tr>
+              <tr><td>VendorRegistry</td><td><a href="https://explorer-test.qday.info/address/0xaC5f1d6016D6f6eA7c70e431Be54B9e07Ae84eB7" target="_blank" rel="noreferrer"><code>0xaC5f1d6016D6f6eA7c70e431Be54B9e07Ae84eB7</code></a></td></tr>
+              <tr><td>tUSD8</td><td><a href="https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483" target="_blank" rel="noreferrer"><code>0x456569838f1d43009A91ebA4263147Afd7233483</code></a></td></tr>
+              <tr><td>Source code</td><td><a href="https://github.com/Aethereal-Collective/Coffer" target="_blank" rel="noreferrer">github.com/Aethereal-Collective/Coffer</a></td></tr>
+              <tr><td>Live app</td><td><a href="https://coffer.aethereal.top/" target="_blank" rel="noreferrer">coffer.aethereal.top</a></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="run">
+          <h2>Run locally</h2>
+          <pre><code>git clone https://github.com/Aethereal-Collective/Coffer.git
+cd Coffer
+
+# 1) Contracts
+cd contracts
+forge test
+
+# 2) Web app
+cd ../web
+npm install
+npm run dev</code></pre>
+          <h3>Environment</h3>
+          <table>
+            <thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>VITE_SUPABASE_URL</code></td><td>Supabase project URL</td></tr>
+              <tr><td><code>VITE_SUPABASE_ANON_KEY</code></td><td>Supabase publishable key (browser)</td></tr>
+              <tr><td><code>SUPABASE_URL</code></td><td>Server-side Supabase URL</td></tr>
+              <tr><td><code>SUPABASE_SECRET_KEY</code></td><td>Server-only secret key; never expose in the browser</td></tr>
+              <tr><td><code>APP_ORIGIN</code></td><td>Comma-separated auth origin allowlist</td></tr>
+              <tr><td><code>VITE_SILENT_TENDER_ADDRESS</code></td><td>SilentTender contract address</td></tr>
+              <tr><td><code>VITE_VENDOR_REGISTRY_ADDRESS</code></td><td>VendorRegistry contract address</td></tr>
+              <tr><td><code>VITE_TUSD8_ADDRESS</code></td><td>tUSD8 token address</td></tr>
+            </tbody>
+          </table>
+          <p>Deployment guide: <code>docs/DEPLOY.md</code>. Submission kit: <code>docs/SUBMISSION.md</code>.</p>
+        </section>
+
+        <section id="faq">
+          <h2>FAQ</h2>
+          <h3>Does the buyer lock the full budget?</h3>
+          <p>No. tUSD8 stays in the buyer's wallet during commit and reveal. Only the exact winning bid moves at award.</p>
+          <h3>Can a buyer see my quote before reveal?</h3>
+          <p>No. Only the commit hash is on-chain. Amount and proposal stay private until you reveal them.</p>
+          <h3>What happens if a vendor never reveals?</h3>
+          <p>The unrevealed bond is slashed to the buyer and the slash is recorded in the registry.</p>
+          <h3>What if the buyer goes silent after delivery?</h3>
+          <p>The vendor can trigger auto-release after the review window. The contract then pays the vendor minus the 0.5% fee.</p>
+          <h3>How does vendor verification work?</h3>
+          <p>The VendorRegistry owner verifies a registered vendor on-chain from the Vendors tab. Tenders that require verified vendors reject unverified bidders.</p>
+          <h3>Is this mainnet?</h3>
+          <p>No. Coffer runs on QDay Aevum Testnet with test tokens only. No token is issued or promised.</p>
+          <h3>Where is the source code?</h3>
+          <p><a href="https://github.com/Aethereal-Collective/Coffer" target="_blank" rel="noreferrer">github.com/Aethereal-Collective/Coffer</a> — MIT licensed.</p>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div>Coffer · SilentTender Protocol · QDay Aevum Testnet (44005)</div>
+        <div>
+          <a href="https://coffer.aethereal.top/">App</a> ·
+          <a href="https://github.com/Aethereal-Collective/Coffer">GitHub</a> ·
+          <a href="https://explorer-test.qday.info/address/0xD91406FC2B55259DaAB44763ce51b38E3783dD7B">Explorer</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

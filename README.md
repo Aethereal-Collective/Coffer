@@ -5,6 +5,8 @@
 Built for **QDay Aevum Builder Challenge #1** (Track: **Decentralized Payments**; also fits **Confirmation of Payee** and **Native AI Assistants**).
 
 > Submission kit (pitch copy, video checklist, deploy steps): [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
+>
+> Public docs page (features, guides, security, screenshots): [`web/public/docs/index.html`](web/public/docs/index.html) → live at https://coffer.aethereal.top/docs/
 
 ---
 

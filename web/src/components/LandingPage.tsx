@@ -744,6 +744,7 @@ export function LandingPage({
                 <a href="#compare" className="block text-[#a3a198] hover:text-[#e8c547]">Open vs Sealed</a>
                 <a href="#fees" className="block text-[#a3a198] hover:text-[#e8c547]">Fees</a>
                 <a href="#faq" className="block text-[#a3a198] hover:text-[#e8c547]">FAQ</a>
+                <a href="/docs/" className="block text-[#a3a198] hover:text-[#e8c547]">Docs</a>
               </div>
 
               <div className="space-y-2.5 text-sm md:col-span-3">
